@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173d2b"><meta name="description" content="Caderno digital para cuidar do pomar.">
+<title>POMAR — Caderno de campo</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="#" data-page="home"><span class="brand-mark">✿</span><span><b>POMAR</b><small>CADERNO DE CAMPO</small></span></a>
+  <div class="side-label">MENU PRINCIPAL</div>
+  <nav class="nav">
+    <button class="nav-link active" data-page="home"><span>⌂</span> Visão geral</button>
+    <button class="nav-link" data-page="plants"><span>♧</span> Minhas plantas <em id="plantCount">0</em></button>
+    <button class="nav-link" data-page="calendar"><span>▦</span> Calendário</button>
+    <button class="nav-link" data-page="analysis"><span>✧</span> Analisar com IA</button>
+  </nav>
+  <div class="side-label">FERRAMENTAS</div>
+  <nav class="nav">
+    <button class="nav-link" data-page="history"><span>◷</span> Caderno de atividades</button>
+    <button class="nav-link" data-page="rain"><span>☂</span> Pluviômetro</button>
+    <button class="nav-link" data-page="reminders"><span>◷</span> Lembretes</button>
+    <button class="nav-link" data-page="reports"><span>▤</span> Relatórios</button>
+    <button class="nav-link" data-page="tools"><span>⌗</span> QR e calculadoras</button>
+    <button class="nav-link" data-page="scanner"><span>▣</span> Ler QR Code</button>
+    <button class="nav-link" data-page="backup"><span>⇅</span> Backup e dados</button>
+    <button class="nav-link" data-page="settings"><span>⚙</span> Configurações</button>
+  </nav>
+  <div class="sidebar-bottom"><div class="weather-card"><span>☀</span><div><b>Um dia de cada vez</b><small>Registre, observe e cuide.</small></div></div><small class="muted">Seus dados ficam neste dispositivo.</small></div>
+</aside>
+<main class="main">
+<header class="topbar"><button class="icon-btn mobile-menu" id="menuBtn" aria-label="Abrir menu">☰</button><div class="breadcrumb"><span>Meu pomar</span><span class="crumb-dot">/</span><b id="pageName">Visão geral</b></div><div class="top-actions"><button class="btn btn-outline btn-small" id="modeBtn" title="Alternar modo de campo">Modo de campo</button><span class="local-pill"><i></i> Salvo neste aparelho</span><button class="avatar" title="Configurações" data-page="settings">P</button></div></header>
+<div class="content" id="view"></div>
+<footer> <span>✿ POMAR</span> <span>Feito para cuidar melhor, uma planta por vez.</span></footer>
+</main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<div class="modal-backdrop" id="modalBackdrop" hidden><section class="modal" id="modal" role="dialog" aria-modal="true"></section></div>
+<input type="file" id="hiddenImport" accept="application/json,.json" hidden>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+<script src="app.js"></script>
+<script>if('serviceWorker'in navigator)navigator.serviceWorker.register('./service-worker.js').catch(error=>console.error('Falha ao registrar suporte offline:',error));</script>
+</body></html>
