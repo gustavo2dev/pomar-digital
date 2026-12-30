@@ -8,7 +8,7 @@ Aplicação web estática e responsiva, preparada para GitHub Pages. Fichas, his
 - Histórico por planta para plantio, floração, frutificação, colheita, poda, irrigação, adubação, pulverização, enxertia, pragas, doenças e observações.
 - Galeria de fotos da planta; imagens são reduzidas no navegador.
 - Painel de atividades e calendário sazonal genérico (não é recomendação agronômica).
-- Assistente Gemini opcional via Cloudflare Worker; a chave fica no Worker.
+- Assistente Gemini opcional com chave configurada no próprio navegador.
 - QR individual e impressão de etiquetas. A geração usa uma biblioteca CDN; a leitura usa `BarcodeDetector`, disponível em navegadores compatíveis.
 - Calculadoras aritméticas/geometria, pluviômetro manual e relatórios baseados nos registros feitos.
 - Lembretes locais com concluir/adiar/dispensar; o usuário pode pedir uma notificação pontual para lembretes vencidos. Não há notificações agendadas em segundo plano.
@@ -25,7 +25,7 @@ Aplicação web estática e responsiva, preparada para GitHub Pages. Fichas, his
 ## Publicar no GitHub Pages
 
 1. Crie um repositório no GitHub (público ou privado conforme seu plano).
-2. Envie **o conteúdo desta pasta** para a raiz do repositório. `index.html`, `app.js`, `styles.css`, `service-worker.js`, `manifest.webmanifest`, `assets/`, `worker/` e `.github/` devem manter essa estrutura.
+2. Envie **o conteúdo desta pasta** para a raiz do repositório. `index.html`, `app.js`, `styles.css`, `service-worker.js`, `manifest.webmanifest`, `assets/` e `.github/` devem manter essa estrutura.
 3. Use a branch `Dev2` (ou altere o arquivo `.github/workflows/pages.yml` para a branch escolhida).
 4. No repositório, abra **Settings → Pages** e em **Build and deployment → Source** selecione **GitHub Actions**.
 5. Abra a aba **Actions** e aguarde o workflow **Publicar POMAR no GitHub Pages** terminar com sucesso.
@@ -34,17 +34,14 @@ Aplicação web estática e responsiva, preparada para GitHub Pages. Fichas, his
 
 Cada `push` para `Dev2` publica a versão atual automaticamente. O projeto não precisa de Node.js nem de etapa de compilação.
 
-## Configurar a IA (opcional)
+## Configurar a IA (modo direto e mais fácil)
 
-1. Crie uma chave no Google AI Studio: <https://aistudio.google.com/apikey>.
-2. No Cloudflare, crie/publice um Worker usando `worker/worker.js` (ou publique `worker/` com Wrangler).
-3. No Worker, adicione `GEMINI_API_KEY` como **Secret**.
-4. Adicione a variável de texto `POMAR_ALLOWED_ORIGINS` com a origem exata do site, sem caminho. Exemplo: `https://SEU-USUARIO.github.io`. Para mais de um domínio, separe por vírgula.
-5. Opcionalmente, configure `GEMINI_MODEL` com um modelo disponível para sua chave; o padrão do Worker é `gemini-2.5-flash`.
-6. Faça deploy do Worker e copie o endereço HTTPS `*.workers.dev`.
-7. No POMAR, abra **Configurações**, cole o endereço e salve. Use **Testar conexão**.
+1. Crie ou copie uma chave no Google AI Studio: <https://aistudio.google.com/apikey>.
+2. Abra o POMAR e acesse **Configurações**.
+3. Cole a chave no campo **Chave da API Gemini**.
+4. Clique em **Salvar e testar**.
 
-**Proteção da cota:** a chave não fica no site. A lista de origens controla CORS de navegadores, mas não autentica chamadas diretas feitas por scripts/servidores. Configure também uma regra de rate limiting no Cloudflare e monitore o uso/custos da API. Não publique um Worker sem limite de uso.
+A chave é guardada no armazenamento local deste navegador. Ela não é enviada ao GitHub nem incluída no arquivo de backup. Por ficar no navegador, qualquer pessoa com acesso aos dados locais desse navegador pode usá-la ou examiná-la. Use uma chave restrita ao seu domínio e configure limites de uso no Google AI Studio.
 
 ## Dados, privacidade e limitações
 
@@ -62,4 +59,3 @@ Cada `push` para `Dev2` publica a versão atual automaticamente. O projeto não 
 - `index.html`, `styles.css`, `app.js`: interface e lógica.
 - `service-worker.js`, `manifest.webmanifest`: instalação e cache estático.
 - `.github/workflows/pages.yml`: publicação automática no GitHub Pages.
-- `worker/worker.js`: proxy opcional para a Gemini API.
