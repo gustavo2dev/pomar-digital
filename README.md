@@ -25,14 +25,14 @@ Aplicação web estática e responsiva, preparada para GitHub Pages. Fichas, his
 ## Publicar no GitHub Pages
 
 1. Crie um repositório no GitHub (público ou privado conforme seu plano).
-2. Envie **o conteúdo desta pasta** para a raiz do repositório. `index.html`, `app.js`, `styles.css`, `service-worker.js`, `manifest.webmanifest`, `assets/` e `.github/` devem manter essa estrutura.
-3. Use a branch `Dev2` (ou altere o arquivo `.github/workflows/pages.yml` para a branch escolhida).
-4. No repositório, abra **Settings → Pages** e em **Build and deployment → Source** selecione **GitHub Actions**.
-5. Abra a aba **Actions** e aguarde o workflow **Publicar POMAR no GitHub Pages** terminar com sucesso.
-6. Abra o endereço mostrado na execução. Para um repositório chamado `pomar-digital`, normalmente será `https://SEU-USUARIO.github.io/pomar-digital/`.
+2. Envie os arquivos do aplicativo para a raiz do repositório. `index.html`, `app.js`, `styles.css`, `service-worker.js`, `manifest.webmanifest` e `assets/` devem ficar diretamente na raiz.
+3. No repositório, abra **Settings → Pages**.
+4. Em **Build and deployment → Source**, selecione **Deploy from a branch**.
+5. Selecione a branch `Dev2` e a pasta `/(root)`, depois clique em **Save**.
+6. Aguarde a publicação e abra `https://SEU-USUARIO.github.io/pomar-digital/`.
 7. Cadastre uma planta e faça um backup de teste. A primeira visita deve ser feita online para instalar o cache offline.
 
-Cada `push` para `Dev2` publica a versão atual automaticamente. O projeto não precisa de Node.js nem de etapa de compilação.
+Cada `push` para `Dev2` atualiza o site automaticamente. Como o aplicativo é estático, não precisa de GitHub Actions, Node.js nem etapa de compilação.
 
 ## Configurar a IA (modo direto e mais fácil)
 
@@ -58,4 +58,3 @@ A chave é guardada no armazenamento local deste navegador. Ela não é enviada 
 
 - `index.html`, `styles.css`, `app.js`: interface e lógica.
 - `service-worker.js`, `manifest.webmanifest`: instalação e cache estático.
-- `.github/workflows/pages.yml`: publicação automática no GitHub Pages.
