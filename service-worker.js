@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pomar-static-v5';
+const CACHE_NAME = 'pomar-static-v6';
 const APP_FILES = [
   './',
   './index.html',
