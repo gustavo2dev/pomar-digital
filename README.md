@@ -38,8 +38,8 @@ Cada `push` para `Dev2` atualiza o site automaticamente. Como o aplicativo é es
 
 1. Obtenha uma chave e o identificador exato do modelo no provedor de sua escolha.
 2. Abra o POMAR e acesse **Configurações**.
-3. Informe o endereço-base da API compatível com OpenAI, o modelo e a chave.
-4. Clique em **Salvar e testar**. Para Gemini, o endereço-base padrão é `https://generativelanguage.googleapis.com/v1beta/openai`.
+3. Informe o endereço-base da API compatível com OpenAI e a chave. Use **Buscar modelos** para carregar os IDs aceitos pelo provedor, quando esse recurso estiver disponível; também é possível informar um ID manualmente.
+4. Selecione o ID exato do modelo e clique em **Salvar e testar**. Para Gemini, o endereço-base padrão é `https://generativelanguage.googleapis.com/v1beta/openai`.
 
 A chave e as preferências ficam no armazenamento local deste navegador. Elas não são enviadas ao GitHub nem incluídas no arquivo de backup. O provedor e o modelo ativos são identificados nas configurações. O provedor precisa oferecer uma API compatível com OpenAI, aceitar chamadas diretas do navegador (CORS) e suportar entrada de imagens para análise visual. Modelos e nomes variam por provedor; use o identificador exato fornecido por ele. Qualquer pessoa com acesso aos dados locais deste navegador pode examinar ou usar a chave. Restrinja a chave e configure limites de uso no painel do provedor.
 
